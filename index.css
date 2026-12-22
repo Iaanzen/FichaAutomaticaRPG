@@ -23,11 +23,85 @@ body {
     font-family: 'Lora', serif;
     color: var(--tinta);
     margin: 0;
+    min-height: 100vh;
+}
+
+/* o conteúdo empilha centralizado abaixo da navbar */
+.pagina {
     padding: 40px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: 100vh;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(26, 18, 14, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+.navbar-marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: var(--ouro);
+    text-decoration: none;
+}
+
+.navbar-marca img { display: block; }
+
+.navbar-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links a {
+    display: block;
+    padding: 6px 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--pergaminho-sombra);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar-links a:hover { color: var(--pergaminho); }
+
+.navbar-links a[aria-current="page"] {
+    color: var(--ouro);
+    border-bottom-color: var(--ouro);
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+    outline: 2px solid var(--ouro);
+    outline-offset: 2px;
 }
 
 h1 {
@@ -40,8 +114,8 @@ h1 {
     letter-spacing: 2px;
 }
 
-/* Botão Criar Novo Personagem */
-a[href="cadastro.html"] {
+/* Botão Criar Novo Personagem (classe, para não pegar o link da navbar) */
+.botao-criar {
     display: inline-block;
     background-color: var(--sangue-dragao);
     color: var(--pergaminho);
@@ -59,14 +133,14 @@ a[href="cadastro.html"] {
     margin-bottom: 40px;
 }
 
-a[href="cadastro.html"]:hover {
+.botao-criar:hover {
     background-color: #6a1a15;
     color: var(--ouro);
     transform: translateY(-2px);
     box-shadow: 2px 6px 8px rgba(0,0,0,0.5);
 }
 
-a[href="cadastro.html"]:active {
+.botao-criar:active {
     transform: translateY(1px);
     box-shadow: 1px 2px 3px rgba(0,0,0,0.5);
 }
@@ -174,14 +248,14 @@ html.verificando-login body {
     visibility: hidden;
 }
 
+/* dentro da navbar: ocupa o que sobra e encosta à direita */
 #barra-conta {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-    width: 100%;
-    max-width: var(--largura-conteudo);
-    margin-bottom: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
     min-height: 32px;
 }
 
@@ -193,7 +267,7 @@ html.verificando-login body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 60%;
+    min-width: 0;
 }
 
 .botao-sair {
@@ -266,7 +340,15 @@ html.verificando-login body {
 
 /* media query não aceita variável de CSS: aqui o valor vai literal */
 @media (max-width: 600px) {
-    .conta-email { max-width: 50%; font-size: 0.75rem; }
+    .conta-email { font-size: 0.75rem; }
+
+    /* celular: marca e conta na primeira linha, atalhos embaixo */
+    .navbar-conteudo { flex-wrap: wrap; gap: 8px 12px; padding: 8px 16px; }
+    .navbar-marca { font-size: 0.95rem; }
+    .navbar-marca img { width: 28px; height: 28px; }
+    .navbar-links { order: 3; width: 100%; justify-content: center; }
+    .pagina { padding: 28px 16px; }
+    h1 { font-size: 2rem; }
 }
 
 /* o atalho do mestre usa o visual do botão, mas é um link */

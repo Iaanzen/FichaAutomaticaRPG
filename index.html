@@ -9,29 +9,47 @@
 </head>
 <body>
 
-  <div id="barra-conta"></div>
+  <!-- Navbar: marca e atalhos à esquerda; a conta fica à direita, dentro de
+       #barra-conta, que o auth.js preenche (e-mail, Mestre, Sair). -->
+  <header class="navbar">
+    <nav class="navbar-conteudo" aria-label="Principal">
+      <a href="index.html" class="navbar-marca">
+        <img src="marca/favicon.svg" alt="" width="32" height="32" />
+        <span>Forja da Criação</span>
+      </a>
 
-  <h1>Meus Personagens</h1>
-  <a href="cadastro.html">Criar Novo Personagem</a>
+      <ul class="navbar-links">
+        <li><a href="index.html" aria-current="page">Personagens</a></li>
+        <li><a href="cadastro.html">Novo personagem</a></li>
+      </ul>
 
-  <!-- Etapa 3: aparece só se ainda houver fichas guardadas no navegador -->
-  <div id="bloco-migracao" hidden>
-    <p id="texto-migracao"></p>
-    <button type="button" id="btn-migrar">Enviar para a minha conta</button>
-    <button type="button" id="btn-dispensar-migracao">Agora não</button>
-  </div>
+      <div id="barra-conta"></div>
+    </nav>
+  </header>
 
-  <ul id="lista-personagens"></ul>
-  <p id="mensagem-vazio">Nenhum personagem cadastrado.</p>
+  <main class="pagina">
+    <h1>Meus Personagens</h1>
+    <a href="cadastro.html" class="botao-criar">Criar Novo Personagem</a>
 
-  <!-- RF40: backup. O arquivo serve para guardar, para levar a outra conta
-       e para duplicar um personagem. -->
-  <div id="bloco-backup">
-    <button type="button" id="btn-exportar-tudo">Exportar tudo</button>
-    <button type="button" id="btn-importar">Importar de arquivo</button>
-    <input type="file" id="arquivo-importar" accept="application/json,.json" hidden />
-    <p id="status-backup"></p>
-  </div>
+    <!-- Etapa 3: aparece só se ainda houver fichas guardadas no navegador -->
+    <div id="bloco-migracao" hidden>
+      <p id="texto-migracao"></p>
+      <button type="button" id="btn-migrar">Enviar para a minha conta</button>
+      <button type="button" id="btn-dispensar-migracao">Agora não</button>
+    </div>
+
+    <ul id="lista-personagens"></ul>
+    <p id="mensagem-vazio">Nenhum personagem cadastrado.</p>
+
+    <!-- RF40: backup. O arquivo serve para guardar, para levar a outra conta
+         e para duplicar um personagem. -->
+    <div id="bloco-backup">
+      <button type="button" id="btn-exportar-tudo">Exportar tudo</button>
+      <button type="button" id="btn-importar">Importar de arquivo</button>
+      <input type="file" id="arquivo-importar" accept="application/json,.json" hidden />
+      <p id="status-backup"></p>
+    </div>
+  </main>
 
 
   <script src="https://www.gstatic.com/firebasejs/12.14.0/firebase-app-compat.js"></script>
