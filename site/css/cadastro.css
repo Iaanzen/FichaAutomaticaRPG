@@ -2135,7 +2135,7 @@ a.botao-sair {
    Trocar o desenho sem mudar o formato não exige nem isso: basta sobrescrever
    marca/logo.svg. Ver MARCA.md. */
 :root {
-    --marca-logo: url("marca/logo.svg");
+    --marca-logo: url("../marca/logo.svg");
 }
 
 /* O nome fica no HTML como texto e some da tela: leitor de tela continua

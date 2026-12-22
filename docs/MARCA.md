@@ -1,6 +1,6 @@
 # A marca — como trocar
 
-Tudo que é visual da marca mora na pasta **`marca/`**. O logo e o ícone que
+Tudo que é visual da marca mora na pasta **`site/marca/`**. O logo e o ícone que
 estão lá agora são **provisórios**, feitos só para o app não ficar sem
 identidade. Trocar não exige mexer em nenhuma página.
 
@@ -20,12 +20,12 @@ identidade. Trocar não exige mexer em nenhuma página.
 **Se vier em SVG:** sobrescreva `marca/logo.svg`. Acabou.
 
 **Se vier em outro formato** (PNG, WebP), coloque o arquivo na pasta `marca/` e
-mude **uma linha** em cada uma das duas folhas de estilo, `cadastro.css` e
-`index.css`:
+mude **uma linha** em cada uma das duas folhas de estilo, `site/css/cadastro.css` e
+`site/css/index.css` (o caminho começa com `../` porque o CSS fica em `css/`):
 
 ```css
 :root {
-    --marca-logo: url("marca/logo.png");
+    --marca-logo: url("../marca/logo.png");
 }
 ```
 

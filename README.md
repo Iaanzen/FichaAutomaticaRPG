@@ -14,9 +14,9 @@ Cansado das limitações de apps pagos de ficha, este grimório digital nasceu p
 
 O projeto é desenvolvido **aos poucos, em sprints**, com espaço para mudanças conforme a mesa pede coisas novas. As decisões de regra e de arquitetura ficam registradas no arquivo de backlog, que serve de memória do projeto.
 
-📘 **[COMO-FUNCIONA.md](COMO-FUNCIONA.md)** — guia do código: como as peças se encaixam, o que cada arquivo faz e por quê.
+📘 **[COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md)** — guia do código: como as peças se encaixam, o que cada arquivo faz e por quê.
 
-🎨 **[MARCA.md](MARCA.md)** — como trocar o logo e o ícone (os atuais são provisórios).
+🎨 **[MARCA.md](docs/MARCA.md)** — como trocar o logo e o ícone (os atuais são provisórios).
 
 ---
 
@@ -64,9 +64,11 @@ O app precisa de um servidor local: o login do Firebase **não funciona** abrind
 
 ```bash
 git clone https://github.com/Iaanzen/FichaAutomaticaRPG
-cd FichaAutomaticaRPG
+cd FichaAutomaticaRPG/site
 python -m http.server 8000
 ```
+
+O servidor roda **dentro de `site/`**: é a pasta que vai para o ar.
 
 Abra **http://localhost:8000** e crie uma conta.
 
@@ -78,19 +80,30 @@ Abra **http://localhost:8000** e crie uma conta.
 
 ```
 📁 projeto
-├── index.html / index.js        # A Taverna: lista de personagens
-├── login.html / login.js        # Entrada e criação de conta
-├── cadastro.html / cadastro.js  # Criação do personagem, por etapas
-├── ficha.html / ficha.js        # A ficha em si
-├── levelup.html / levelup.js    # Subir de nível
-├── magias.html / magias.js      # Gerenciamento de magias
-├── admin.html / admin.js        # Painel do mestre
-├── regras.js                    # Todas as tabelas e regras de D&D
-├── ficha-comum.js               # O que a ficha e o cadastro compartilham
-├── armazenamento.js             # O único lugar que sabe onde as fichas moram
-├── auth.js / conteudo.js        # Login e conteúdo liberado por conta
-├── firestore.rules              # Quem pode ler e escrever o quê
-└── ficha-rpg-requisitos-backlog.md  # Backlog e decisões do projeto
+├── 📁 site/                        # Tudo que vai para o ar (Firebase Hosting)
+│   ├── index.html                  # A Taverna: lista de personagens
+│   ├── login.html                  # Entrada e criação de conta
+│   ├── cadastro.html               # Criação do personagem, por etapas
+│   ├── ficha.html                  # A ficha em si
+│   ├── levelup.html                # Subir de nível
+│   ├── magias.html                 # Gerenciamento de magias
+│   ├── admin.html                  # Painel do mestre
+│   ├── 📁 css/                     # index.css (lista) e cadastro.css (demais telas)
+│   ├── 📁 js/
+│   │   ├── 📁 nucleo/              # O que várias páginas usam
+│   │   │   ├── regras.js           # Todas as tabelas e regras de D&D
+│   │   │   ├── ficha-comum.js      # O que a ficha e o cadastro compartilham
+│   │   │   ├── armazenamento.js    # O único lugar que sabe onde as fichas moram
+│   │   │   ├── auth.js             # Login e perfil
+│   │   │   ├── conteudo.js         # Conteúdo liberado por conta
+│   │   │   └── firebase-config.js  # Qual projeto Firebase usar
+│   │   └── 📁 paginas/             # Um arquivo por tela, com o nome do HTML
+│   ├── 📁 dados/                   # Magias, habilidades e condições (geradas) e o conteúdo extra
+│   └── 📁 marca/                   # Logo e ícone (ver docs/MARCA.md)
+├── 📁 docs/                        # Como funciona, marca e backlog do projeto
+├── 📁 ferramentas/                 # gerar-dados.js: gera os arquivos de site/dados
+├── firebase.json                   # Configuração do Firebase (publica a pasta site/)
+└── firestore.rules                 # Quem pode ler e escrever o quê
 ```
 
 ---

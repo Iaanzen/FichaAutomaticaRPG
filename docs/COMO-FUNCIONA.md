@@ -513,6 +513,12 @@ Para rodar:
 node testar-regras.js "C:/Users/.../FichaAutomaticaRPG"
 ```
 
+> Desde a organização em pastas, os arquivos não ficam mais todos juntos: as
+> regras e os scripts compartilhados estão em `site/js/nucleo/`, as páginas em
+> `site/js/paginas/`, os dados em `site/dados/` e os HTML em `site/`. Os testes
+> que faziam `ler("regras.js")` direto na raiz precisam do caminho novo
+> (`ler("site/js/nucleo/regras.js")`).
+
 Antes de qualquer publicação vale rodar todos.
 
 ---
@@ -539,7 +545,7 @@ Só `regras.js`, e um teste que prove.
 ## 15. Publicar
 
 ```bash
-python -m http.server 8000     # testar em localhost, num navegador de verdade
+cd site && python -m http.server 8000   # testar em localhost (servidor dentro de site/)
 git add . && git commit -m "..."
 git push                        # histórico no GitHub
 firebase deploy --only hosting  # o site no ar
@@ -552,7 +558,7 @@ GitHub e Firebase são independentes: enviar para um não publica no outro.
 ## 16. Armadilhas conhecidas
 
 **Abrir o HTML com dois cliques não funciona.** O login do Firebase exige
-`http://`. Use `python -m http.server 8000`.
+`http://`. Use `python -m http.server 8000` dentro da pasta `site/`.
 
 **O preview embutido do VS Code não funciona.** A leitura passa, a escrita fica
 pendurada sem erro. Use um navegador de verdade. Isso já custou uma sessão
@@ -575,6 +581,6 @@ junto com o personagem.
 
 ## 17. Onde ficam as decisões
 
-`ficha-rpg-requisitos-backlog.md` é a memória do projeto: cada sprint, cada
+`docs/ficha-rpg-requisitos-backlog.md` é a memória do projeto: cada sprint, cada
 decisão de regra e o porquê. Quando você não lembrar **por que** algo foi feito
 de certo jeito, é lá que está.

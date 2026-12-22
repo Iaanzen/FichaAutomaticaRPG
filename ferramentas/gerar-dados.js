@@ -4,15 +4,18 @@
 // da geração — o que é proposital: hoje uma mudança na API entra no app sem
 // ninguém saber.
 //
-//   node gerar-dados.js "C:/caminho/do/projeto"
+//   node ferramentas/gerar-dados.js
+//
+// Os caminhos partem da pasta deste script, então ele roda de qualquer lugar.
+// Lê as regras de site/js/nucleo e grava os arquivos em site/dados.
 
 const vm = require("vm"), fs = require("fs"), path = require("path")
-const pasta = process.argv[2]
+const pasta = path.join(__dirname, "..", "site")
 const ler = (f) => fs.readFileSync(path.join(pasta, f), "utf8")
-const escrever = (f, texto) => fs.writeFileSync(path.join(pasta, f), texto, "utf8")
+const escrever = (f, texto) => fs.writeFileSync(path.join(pasta, "dados", f), texto, "utf8")
 
 const c = vm.createContext({ console })
-vm.runInContext(ler("regras.js"), c)
+vm.runInContext(ler("js/nucleo/regras.js"), c)
 const r = (e) => vm.runInContext(e, c)
 
 const HOJE = new Date().toISOString().slice(0, 10)

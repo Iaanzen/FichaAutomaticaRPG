@@ -1,7 +1,7 @@
 // Modelo do arquivo de conteúdo extra.
 //
 // Conteúdo que NÃO pode ir para o GitHub (livros pagos, homebrew de terceiros)
-// fica em conteudo-extra.js, na mesma pasta do app. Esse arquivo está no
+// fica em conteudo-extra.js, nesta mesma pasta (site/dados). Esse arquivo está no
 // .gitignore: existe só no seu computador e nunca é publicado.
 //
 // Como usar:

@@ -1,14 +1,11 @@
 {
   "hosting": {
-    "public": ".",
+    "public": "site",
     "ignore": [
-      "firebase.json",
-      "firestore.rules",
       "**/.*",
       "**/node_modules/**",
-      "*.md",
-      "conteudo-extra.js",
-      "conteudo-extra.exemplo.js"
+      "dados/conteudo-extra.js",
+      "dados/conteudo-extra.exemplo.js"
     ],
     "headers": [
       {
