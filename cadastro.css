@@ -1,22 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
 
 :root {
-    --bg-taverna: #1a120e;
-    --pergaminho: #f1e5d1;
-    --pergaminho-sombra: #d7c4a3;
-    --tinta: #2b1d14;
-    --sangue-dragao: #8e231c;
-    --ouro: #d4af37;
-    --borda-fina: rgba(43, 29, 20, 0.35);
+    --marrom-escuro: #1a120e;
+    --bege-claro: #f1e5d1;
+    --bege: #d7c4a3;
+    --marrom: #2b1d14;
+    --vermelho: #8e231c;
+    --dourado: #d4af37;
+    --marrom-transparente: rgba(43, 29, 20, 0.35);
 }
 
 * { box-sizing: border-box; }
 
 body {
-    background-color: var(--bg-taverna);
-    background-image: radial-gradient(circle at 50% 0%, #3a261d 0%, var(--bg-taverna) 80%);
+    background-color: var(--marrom-escuro);
+    background-image: radial-gradient(circle at 50% 0%, #3a261d 0%, var(--marrom-escuro) 80%);
     font-family: 'Lora', serif;
-    color: var(--tinta);
+    color: var(--marrom);
     margin: 0;
     padding: 30px 15px;
     display: flex;
@@ -30,12 +30,12 @@ body {
 
 /* A folha inteira */
 .ficha {
-    background-color: var(--pergaminho);
+    background-color: var(--bege-claro);
     background-image: linear-gradient(120deg, rgba(255,255,255,0.4) 0%, rgba(0,0,0,0.03) 100%);
     width: 100%;
     max-width: 900px;
     padding: 25px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 6px;
     /* a sombra interna de 60px de desfoque era repintada a cada mudança, e a
        ficha ficou alta demais pra isso sair barato */
@@ -46,7 +46,7 @@ body {
 .ficha-cabecalho {
     display: flex;
     gap: 20px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 10px;
     padding: 15px;
     margin-bottom: 20px;
@@ -64,7 +64,7 @@ body {
     font-family: 'Cinzel', serif;
     font-size: 1.6rem;
     font-weight: 700;
-    color: var(--tinta);
+    color: var(--marrom);
 }
 
 .cabecalho-grade {
@@ -95,10 +95,10 @@ input, select {
     padding: 8px;
     font-family: 'Lora', serif;
     font-size: 1rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.55);
-    border: 1px solid var(--borda-fina);
-    border-bottom: 2px solid var(--tinta);
+    border: 1px solid var(--marrom-transparente);
+    border-bottom: 2px solid var(--marrom);
     border-radius: 4px 4px 0 0;
     /* só as duas cores que mudam no foco; "all" faria o navegador vigiar
        todas as propriedades de cada um dos ~40 campos da ficha */
@@ -108,7 +108,7 @@ input, select {
 input:focus, select:focus {
     outline: none;
     background: #fff;
-    border-bottom-color: var(--sangue-dragao);
+    border-bottom-color: var(--vermelho);
 }
 
 /* ---------- Corpo: três colunas como na folha oficial ---------- */
@@ -154,7 +154,7 @@ input:focus, select:focus {
 }
 
 .atributo {
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 10px;
     background: rgba(255,255,255,0.3);
     padding: 6px 3px;
@@ -186,8 +186,8 @@ input:focus, select:focus {
     padding: 2px 0;
     font-size: 0.85rem;
     font-weight: 700;
-    background: var(--pergaminho);
-    border: 2px solid var(--tinta);
+    background: var(--bege-claro);
+    border: 2px solid var(--marrom);
     border-radius: 50%;
 }
 
@@ -212,7 +212,7 @@ input:focus, select:focus {
 
 /* ---------- Blocos da folha ---------- */
 .bloco-ficha {
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 8px;
     background: rgba(255,255,255,0.25);
     padding: 10px;
@@ -248,7 +248,7 @@ input:focus, select:focus {
 /* Espaço reservado para o que ainda não foi implementado */
 .bloco-vazio {
     border-style: dashed;
-    border-color: var(--pergaminho-sombra);
+    border-color: var(--bege);
     background: rgba(255,255,255,0.12);
 }
 
@@ -290,9 +290,9 @@ input:focus, select:focus {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 1.2rem;
-    color: var(--pergaminho);
-    background-color: var(--sangue-dragao);
-    border: 2px solid var(--tinta);
+    color: var(--bege-claro);
+    background-color: var(--vermelho);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -302,7 +302,7 @@ input:focus, select:focus {
 
 #btn-salvar:hover {
     background-color: #6a1a15;
-    color: var(--ouro);
+    color: var(--dourado);
     transform: translateY(-2px);
 }
 
@@ -314,7 +314,7 @@ input:focus, select:focus {
     gap: 20px;
     padding: 15px;
     margin-bottom: 20px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 10px;
     background: rgba(255,255,255,0.25);
 }
@@ -342,14 +342,14 @@ input:focus, select:focus {
     min-width: 52px;
     padding: 4px 0;
     text-align: center;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 8px;
-    background: var(--pergaminho);
+    background: var(--bege-claro);
 }
 
 .levelup-nivel-novo {
-    color: var(--pergaminho);
-    background: var(--sangue-dragao);
+    color: var(--bege-claro);
+    background: var(--vermelho);
 }
 
 .levelup-seta {
@@ -375,7 +375,7 @@ input:focus, select:focus {
 .levelup-coluna {
     flex: 1;
     padding: 15px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 10px;
     background: rgba(255,255,255,0.25);
     transition: opacity 0.2s ease;
@@ -391,9 +391,9 @@ input:focus, select:focus {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--tinta);
+    color: var(--marrom);
     background: rgba(255,255,255,0.4);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 6px;
     cursor: pointer;
 }
@@ -401,7 +401,7 @@ input:focus, select:focus {
 .levelup-titulo-inerte {
     background: none;
     border-style: dashed;
-    border-color: var(--pergaminho-sombra);
+    border-color: var(--bege);
     cursor: default;
 }
 
@@ -411,7 +411,7 @@ input:focus, select:focus {
     background: rgba(212, 175, 55, 0.2);
 }
 
-.coluna-ativa .levelup-titulo { background: var(--ouro); }
+.coluna-ativa .levelup-titulo { background: var(--dourado); }
 
 .coluna-apagada { opacity: 0.55; }
 
@@ -429,9 +429,9 @@ input:focus, select:focus {
     gap: 3px;
     padding: 8px;
     text-align: left;
-    color: var(--tinta);
+    color: var(--marrom);
     background: rgba(255,255,255,0.4);
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 4px;
     cursor: pointer;
     font-family: 'Lora', serif;
@@ -451,8 +451,8 @@ input:focus, select:focus {
 }
 
 .talento-escolhido {
-    background: var(--ouro);
-    border-color: var(--tinta);
+    background: var(--dourado);
+    border-color: var(--marrom);
     border-width: 2px;
 }
 
@@ -481,9 +481,9 @@ input:focus, select:focus {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 1.2rem;
-    color: var(--pergaminho);
-    background-color: var(--sangue-dragao);
-    border: 2px solid var(--tinta);
+    color: var(--bege-claro);
+    background-color: var(--vermelho);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -507,14 +507,14 @@ input:focus, select:focus {
     text-decoration: none;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
-.botao-secundario:hover { background-color: var(--ouro); }
+.botao-secundario:hover { background-color: var(--dourado); }
 
 /* Barra do topo: voltar à esquerda, subir de nível à direita */
 .topo-pagina {
@@ -571,7 +571,7 @@ body {
     width: 100%;
     max-width: 900px;
     margin-bottom: 12px;
-    color: var(--ouro);
+    color: var(--dourado);
     font-family: 'Cinzel', serif;
     text-decoration: none;
 }
@@ -581,7 +581,7 @@ body {
 }
 
 #mensagem-erro {
-    color: var(--pergaminho);
+    color: var(--bege-claro);
     font-family: 'Cinzel', serif;
 }
 
@@ -590,11 +590,11 @@ body {
     font-family: 'Cinzel', serif;
     text-align: center;
     margin: 0 0 20px;
-    color: var(--tinta);
+    color: var(--marrom);
 }
 
 .etapa {
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 10px;
     padding: 15px 20px 20px;
     margin-bottom: 18px;
@@ -654,7 +654,7 @@ body {
 }
 
 .status-ok { color: #2f6b32; }
-.status-erro { color: var(--sangue-dragao); }
+.status-erro { color: var(--vermelho); }
 
 /* ---------- Pontos de vida ---------- */
 .linha-pv {
@@ -687,7 +687,7 @@ body {
 .bloco-dado-vida {
     flex: 1;
     padding: 6px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 8px;
     background: rgba(255,255,255,0.3);
 }
@@ -695,7 +695,7 @@ body {
 .bloco-mortes {
     flex: 1;
     padding: 8px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 8px;
     background: rgba(255,255,255,0.3);
 }
@@ -703,7 +703,7 @@ body {
 /* sem estar a 0 PV o bloco fica apagado, mas continua legível */
 .bloco-mortes.bloco-vazio {
     border-style: dashed;
-    border-color: var(--pergaminho-sombra);
+    border-color: var(--bege);
     background: rgba(255,255,255,0.12);
 }
 
@@ -737,12 +737,12 @@ body {
     height: 14px;
     padding: 0;
     background: none;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 50%;
     cursor: pointer;
 }
 
-.circulo-cheio { background-color: var(--tinta); }
+.circulo-cheio { background-color: var(--marrom); }
 
 .circulo:disabled {
     opacity: 0.35;
@@ -763,7 +763,7 @@ body {
 .concentracao {
     margin-top: 10px;
     padding-top: 8px;
-    border-top: 1px solid var(--borda-fina);
+    border-top: 1px solid var(--marrom-transparente);
     text-align: left;
 }
 
@@ -795,14 +795,14 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.75rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
-.linha-concentracao button:hover:not(:disabled) { background-color: var(--ouro); }
+.linha-concentracao button:hover:not(:disabled) { background-color: var(--dourado); }
 
 .linha-concentracao button:disabled {
     opacity: 0.4;
@@ -816,14 +816,14 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.78rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
-#btn-rolar-morte:hover:not(:disabled) { background-color: var(--ouro); }
+#btn-rolar-morte:hover:not(:disabled) { background-color: var(--dourado); }
 
 #btn-rolar-morte:disabled {
     opacity: 0.4;
@@ -859,16 +859,16 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.85rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
 .linha-descanso button:hover,
 .acao-descanso button:hover:not(:disabled) {
-    background-color: var(--ouro);
+    background-color: var(--dourado);
 }
 
 .acao-descanso button:disabled {
@@ -880,7 +880,7 @@ body {
 #painel-descanso {
     margin-top: 12px;
     padding: 12px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 8px;
     background: rgba(212, 175, 55, 0.18);
 }
@@ -937,7 +937,7 @@ body {
 .previa-raca {
     margin-top: 15px;
     padding-top: 12px;
-    border-top: 1px solid var(--borda-fina);
+    border-top: 1px solid var(--marrom-transparente);
 }
 
 .previa-rotulo {
@@ -982,12 +982,12 @@ body {
     width: 11px;
     height: 11px;
     flex-shrink: 0;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 50%;
 }
 
 .salvaguarda-proficiente .salvaguarda-marcador {
-    background-color: var(--tinta);
+    background-color: var(--marrom);
 }
 
 .salvaguarda-bonus {
@@ -1001,8 +1001,8 @@ body {
 
 /* as duas que a classe dá: mesmo destaque das perícias proficientes */
 .salvaguarda-proficiente {
-    background: var(--ouro);
-    border-color: var(--tinta);
+    background: var(--dourado);
+    border-color: var(--marrom);
     font-weight: 700;
 }
 
@@ -1030,7 +1030,7 @@ body {
     align-items: center;
     gap: 8px;
     padding: 6px 10px;
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 4px;
     background: rgba(255,255,255,0.35);
     cursor: pointer;
@@ -1058,12 +1058,12 @@ body {
 
 /* proficiente: é o destaque que o jogador procura no meio da lista */
 .pericia-escolhida {
-    background: var(--ouro);
-    border-color: var(--tinta);
+    background: var(--dourado);
+    border-color: var(--marrom);
     font-weight: 700;
 }
 
-.pericia-escolhida .pericia-atributo { color: var(--tinta); }
+.pericia-escolhida .pericia-atributo { color: var(--marrom); }
 
 /* a classe não oferece esta perícia: o bônus continua legível, só não dá pra marcar */
 .pericia-indisponivel {
@@ -1113,8 +1113,8 @@ body {
     font-family: 'Cinzel', serif;
     font-size: 1.3rem;
     font-weight: 700;
-    background: var(--pergaminho);
-    border: 2px solid var(--tinta);
+    background: var(--bege-claro);
+    border: 2px solid var(--marrom);
     border-radius: 6px;
 }
 
@@ -1153,8 +1153,8 @@ body {
     margin: 4px auto 0;
     padding: 2px 0;
     font-size: 1.1rem;
-    color: var(--pergaminho);
-    background-color: var(--tinta);
+    color: var(--bege-claro);
+    background-color: var(--marrom);
     border-radius: 12px;
 }
 
@@ -1173,8 +1173,8 @@ body {
     padding: 12px 15px;
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
 
-    background-color: var(--bg-taverna);
-    border-top: 2px solid var(--tinta);
+    background-color: var(--marrom-escuro);
+    border-top: 2px solid var(--marrom);
     box-shadow: 0 -6px 20px rgba(0,0,0,0.6);
 }
 
@@ -1195,9 +1195,9 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 1.2rem;
-    color: var(--tinta);
-    background-color: var(--ouro);
-    border: 2px solid var(--tinta);
+    color: var(--marrom);
+    background-color: var(--dourado);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -1232,14 +1232,14 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.85rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
-#btn-tentar-de-novo:hover { background-color: var(--ouro); }
+#btn-tentar-de-novo:hover { background-color: var(--dourado); }
 
 .lista-magias {
     display: grid;
@@ -1255,7 +1255,7 @@ body {
     padding: 8px;
     text-align: left;
     background: rgba(255,255,255,0.4);
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 4px;
 }
 
@@ -1275,7 +1275,7 @@ body {
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 1px;
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 10px;
 }
 
@@ -1293,13 +1293,13 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.85rem;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 14px;
     background: rgba(255,255,255,0.4);
 }
 
 /* limite cheio: o jogador vê de longe que precisa remover antes de equipar */
-.contador-cheio { background: var(--ouro); }
+.contador-cheio { background: var(--dourado); }
 
 .filtro-equipadas {
     display: flex;
@@ -1313,7 +1313,7 @@ body {
 
 .magia-equipada {
     background: rgba(212, 175, 55, 0.35);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
 }
 
 .magia-botao {
@@ -1322,14 +1322,14 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.72rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
-.magia-botao:hover:not(:disabled) { background-color: var(--ouro); }
+.magia-botao:hover:not(:disabled) { background-color: var(--dourado); }
 
 .magia-botao:disabled {
     opacity: 0.4;
@@ -1355,7 +1355,7 @@ body {
     margin-bottom: 12px;
     padding: 12px;
     text-align: left;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 8px;
     background: rgba(212, 175, 55, 0.18);
 }
@@ -1368,9 +1368,9 @@ body {
     font-family: 'Cinzel', serif;
     font-size: 0.7rem;
     font-weight: 700;
-    color: var(--tinta);
+    color: var(--marrom);
     background: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
     width: auto;
@@ -1407,14 +1407,14 @@ body {
     width: auto;
     padding: 0;
     text-align: left;
-    color: var(--tinta);
+    color: var(--marrom);
     background: none;
     border: none;
     cursor: pointer;
     text-decoration: underline dotted;
 }
 
-.magia-abrir:hover { color: var(--sangue-dragao); }
+.magia-abrir:hover { color: var(--vermelho); }
 
 /* Troca de magias (Sprint 5b, passo 4) */
 .trocas-magias {
@@ -1430,14 +1430,14 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.78rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
-#btn-concluir-troca:hover { background-color: var(--ouro); }
+#btn-concluir-troca:hover { background-color: var(--dourado); }
 
 /* Concentração escolhida entre as magias equipadas (Sprint 5b, passo 5) */
 .linha-concentracao select {
@@ -1457,9 +1457,9 @@ body {
     font-weight: 700;
     font-size: 0.85rem;
     text-align: center;
-    color: var(--pergaminho);
-    background: var(--tinta);
-    border: 2px solid var(--ouro);
+    color: var(--bege-claro);
+    background: var(--marrom);
+    border: 2px solid var(--dourado);
     border-radius: 20px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.5);
     transform: translateX(-50%);
@@ -1541,7 +1541,7 @@ body {
     align-items: center;
     gap: 8px;
     padding: 4px 0;
-    border-bottom: 1px solid var(--borda-fina);
+    border-bottom: 1px solid var(--marrom-transparente);
     font-size: 0.82rem;
 }
 
@@ -1579,16 +1579,16 @@ body {
     padding: 0 6px;
     font-size: 1rem;
     line-height: 1.2;
-    color: var(--sangue-dragao);
+    color: var(--vermelho);
     background: none;
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 4px;
     cursor: pointer;
 }
 
 .ataque-remover:hover {
-    color: var(--pergaminho);
-    background-color: var(--sangue-dragao);
+    color: var(--bege-claro);
+    background-color: var(--vermelho);
 }
 
 #btn-adicionar-arma {
@@ -1598,14 +1598,14 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.8rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
-#btn-adicionar-arma:hover { background-color: var(--ouro); }
+#btn-adicionar-arma:hover { background-color: var(--dourado); }
 
 /* Condições (Sprint 7) */
 .lista-condicoes {
@@ -1619,9 +1619,9 @@ body {
     padding: 3px 10px;
     font-family: 'Lora', serif;
     font-size: 0.75rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background: rgba(255,255,255,0.4);
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 12px;
     cursor: pointer;
 }
@@ -1631,9 +1631,9 @@ body {
 /* condição ligada fica marcada como as magias equipadas */
 .condicao-ativa {
     font-weight: 700;
-    background: var(--sangue-dragao);
-    color: var(--pergaminho);
-    border-color: var(--tinta);
+    background: var(--vermelho);
+    color: var(--bege-claro);
+    border-color: var(--marrom);
 }
 
 #detalhe-condicao .detalhe-descricao { white-space: pre-line; }
@@ -1686,14 +1686,14 @@ body {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 0.8rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.5);
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
 }
 
-#btn-adicionar-item:hover { background-color: var(--ouro); }
+#btn-adicionar-item:hover { background-color: var(--dourado); }
 
 /* Personalidade em texto livre (RF03) */
 .texto-livre {
@@ -1702,10 +1702,10 @@ body {
     font-family: 'Lora', serif;
     font-size: 0.85rem;
     line-height: 1.4;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.55);
-    border: 1px solid var(--borda-fina);
-    border-bottom: 2px solid var(--tinta);
+    border: 1px solid var(--marrom-transparente);
+    border-bottom: 2px solid var(--marrom);
     border-radius: 4px 4px 0 0;
     resize: vertical;
 }
@@ -1713,7 +1713,7 @@ body {
 .texto-livre:focus {
     outline: none;
     background: #fff;
-    border-bottom-color: var(--sangue-dragao);
+    border-bottom-color: var(--vermelho);
 }
 
 /* Passivas (RF05) */
@@ -1760,9 +1760,9 @@ body {
     padding: 8px 12px;
     font-family: 'Lora', serif;
     font-size: 0.95rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background: rgba(255,255,255,0.4);
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 4px;
     cursor: pointer;
 }
@@ -1771,8 +1771,8 @@ body {
 
 .classe-escolhida {
     font-weight: 700;
-    background: var(--ouro);
-    border: 2px solid var(--tinta);
+    background: var(--dourado);
+    border: 2px solid var(--marrom);
 }
 
 .campo-classe-nova { max-width: 280px; }
@@ -1791,14 +1791,14 @@ body {
     margin-top: 2px;
     font-size: 0.75rem;
     font-style: italic;
-    color: var(--tinta-suave, var(--tinta));
+    color: var(--marrom-suave, var(--marrom));
     opacity: 0.8;
 }
 
 .xp-pronto {
     font-style: normal;
     font-weight: 700;
-    color: var(--tinta);
+    color: var(--marrom);
     opacity: 1;
 }
 
@@ -1848,7 +1848,7 @@ html.verificando-login body {
     font-weight: 700;
     letter-spacing: 2px;
     margin: 0;
-    color: var(--tinta);
+    color: var(--marrom);
 }
 
 .login-subtitulo {
@@ -1866,7 +1866,7 @@ html.verificando-login body {
     width: 70px;
     height: 2px;
     margin: 10px auto 0;
-    background: var(--ouro);
+    background: var(--dourado);
 }
 
 #form-login .campo { margin-bottom: 14px; }
@@ -1888,9 +1888,9 @@ html.verificando-login body {
     font-size: 1.05rem;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--pergaminho);
-    background-color: var(--sangue-dragao);
-    border: 2px solid var(--tinta);
+    color: var(--bege-claro);
+    background-color: var(--vermelho);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -1898,7 +1898,7 @@ html.verificando-login body {
 
 .botao-principal:hover:not(:disabled) {
     background-color: #6a1a15;
-    color: var(--ouro);
+    color: var(--dourado);
 }
 
 .botao-principal:disabled {
@@ -1913,7 +1913,7 @@ html.verificando-login body {
     gap: 10px;
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px solid var(--borda-fina);
+    border-top: 1px solid var(--marrom-transparente);
 }
 
 .botao-texto {
@@ -1929,8 +1929,8 @@ html.verificando-login body {
 }
 
 .botao-texto:hover {
-    color: var(--sangue-dragao);
-    border-bottom-color: var(--sangue-dragao);
+    color: var(--vermelho);
+    border-bottom-color: var(--vermelho);
 }
 
 /* o status de login fica sobre o pergaminho, então herda a tinta */
@@ -1949,7 +1949,7 @@ html.verificando-login body {
     font-family: 'Lora', serif;
     font-size: 0.8rem;
     /* sobre o fundo escuro da página: tinta aqui ficaria ilegível */
-    color: var(--pergaminho-sombra);
+    color: var(--bege);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1964,17 +1964,17 @@ html.verificando-login body {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--ouro);
+    color: var(--dourado);
     background: transparent;
-    border: 1px solid var(--ouro);
+    border: 1px solid var(--dourado);
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .botao-sair:hover {
-    background-color: var(--ouro);
-    color: var(--bg-taverna);
+    background-color: var(--dourado);
+    color: var(--marrom-escuro);
 }
 
 @media (max-width: 700px) {
@@ -1993,7 +1993,7 @@ html.verificando-login body {
     align-items: center;
     gap: 6px 14px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--borda-fina);
+    border-bottom: 1px solid var(--marrom-transparente);
 }
 
 .conta-linha:last-of-type { border-bottom: none; }
@@ -2016,7 +2016,7 @@ html.verificando-login body {
 .conta-nova {
     margin-top: 16px;
     padding-top: 12px;
-    border-top: 1px solid var(--borda-fina);
+    border-top: 1px solid var(--marrom-transparente);
 }
 
 .conta-nova summary {
@@ -2048,7 +2048,7 @@ a.botao-sair {
     align-items: center;
     gap: 8px;
     padding: 8px 0;
-    border-bottom: 1px solid var(--borda-fina);
+    border-bottom: 1px solid var(--marrom-transparente);
 }
 
 .grupo-fichas:last-of-type { border-bottom: none; }
@@ -2062,14 +2062,14 @@ a.botao-sair {
     padding: 5px 12px;
     font-family: 'Lora', serif;
     font-size: 0.9rem;
-    color: var(--tinta);
+    color: var(--marrom);
     text-decoration: none;
     background: rgba(255,255,255,0.45);
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 4px;
 }
 
-.ficha-do-jogador:hover { background: var(--ouro); }
+.ficha-do-jogador:hover { background: var(--dourado); }
 
 /* aviso de que a ficha aberta é de outra pessoa */
 .aviso-leitura {
@@ -2079,9 +2079,9 @@ a.botao-sair {
     padding: 10px 14px;
     font-family: 'Cinzel', serif;
     font-size: 0.85rem;
-    color: var(--bg-taverna);
-    background: var(--ouro);
-    border: 2px solid var(--tinta);
+    color: var(--marrom-escuro);
+    background: var(--dourado);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
 }
 
@@ -2097,10 +2097,10 @@ a.botao-sair {
     padding: 8px;
     font-family: 'Lora', serif;
     font-size: 0.95rem;
-    color: var(--tinta);
+    color: var(--marrom);
     background-color: rgba(255,255,255,0.55);
-    border: 1px solid var(--borda-fina);
-    border-bottom: 2px solid var(--tinta);
+    border: 1px solid var(--marrom-transparente);
+    border-bottom: 2px solid var(--marrom);
     border-radius: 4px 4px 0 0;
     resize: vertical;
 }
@@ -2122,7 +2122,7 @@ a.botao-sair {
     margin-top: 2px;
     font-size: 0.72rem;
     font-style: italic;
-    color: var(--sangue-dragao);
+    color: var(--vermelho);
 }
 
 /* a descrição da condição vem num texto só, com quebras de linha */
@@ -2184,14 +2184,14 @@ a.botao-sair {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--tinta);
+    color: var(--marrom);
     background: rgba(255,255,255,0.45);
-    border: 1px solid var(--borda-fina);
+    border: 1px solid var(--marrom-transparente);
     border-radius: 4px;
     cursor: pointer;
 }
 
-#btn-editar-raca:hover:not(:disabled) { background: var(--ouro); }
+#btn-editar-raca:hover:not(:disabled) { background: var(--dourado); }
 
 #btn-editar-raca:disabled {
     opacity: 0.5;
@@ -2203,7 +2203,7 @@ a.botao-sair {
     margin-top: 12px;
     padding: 12px;
     background: rgba(255,255,255,0.3);
-    border: 1px dashed var(--borda-fina);
+    border: 1px dashed var(--marrom-transparente);
     border-radius: 6px;
 }
 

@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
 
 :root {
-    --bg-taverna: #1a120e;
-    --pergaminho: #f1e5d1;
-    --pergaminho-sombra: #d7c4a3;
-    --tinta: #2b1d14;
-    --sangue-dragao: #8e231c;
-    --ouro: #d4af37;
-    --borda-fina: rgba(43, 29, 20, 0.35);
+    --marrom-escuro: #1a120e;
+    --bege-claro: #f1e5d1;
+    --bege: #d7c4a3;
+    --marrom: #2b1d14;
+    --vermelho: #8e231c;
+    --dourado: #d4af37;
+    --marrom-transparente: rgba(43, 29, 20, 0.35);
 
     /* Uma largura só para tudo que empilha na página. Sem isto, a barra da
        conta e os blocos ficavam mais largos que a lista e as bordas não se
@@ -18,10 +18,10 @@
 * { box-sizing: border-box; }
 
 body {
-    background-color: var(--bg-taverna);
-    background-image: radial-gradient(circle at 50% 0%, #3a261d 0%, var(--bg-taverna) 80%);
+    background-color: var(--marrom-escuro);
+    background-image: radial-gradient(circle at 50% 0%, #3a261d 0%, var(--marrom-escuro) 80%);
     font-family: 'Lora', serif;
-    color: var(--tinta);
+    color: var(--marrom);
     margin: 0;
     min-height: 100vh;
 }
@@ -64,7 +64,7 @@ body {
     font-weight: 700;
     font-size: 1.1rem;
     letter-spacing: 1px;
-    color: var(--ouro);
+    color: var(--dourado);
     text-decoration: none;
 }
 
@@ -85,29 +85,29 @@ body {
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 1px;
-    color: var(--pergaminho-sombra);
+    color: var(--bege);
     text-decoration: none;
     border-bottom: 2px solid transparent;
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.navbar-links a:hover { color: var(--pergaminho); }
+.navbar-links a:hover { color: var(--bege-claro); }
 
 .navbar-links a[aria-current="page"] {
-    color: var(--ouro);
-    border-bottom-color: var(--ouro);
+    color: var(--dourado);
+    border-bottom-color: var(--dourado);
 }
 
 .navbar a:focus-visible,
 .navbar button:focus-visible {
-    outline: 2px solid var(--ouro);
+    outline: 2px solid var(--dourado);
     outline-offset: 2px;
 }
 
 h1 {
     font-family: 'Cinzel', serif;
     font-size: 2.8rem;
-    color: var(--ouro);
+    color: var(--dourado);
     text-shadow: 2px 2px 5px rgba(0,0,0,0.9);
     margin: 0 0 20px;
     text-align: center;
@@ -117,14 +117,14 @@ h1 {
 /* Botão Criar Novo Personagem (classe, para não pegar o link da navbar) */
 .botao-criar {
     display: inline-block;
-    background-color: var(--sangue-dragao);
-    color: var(--pergaminho);
+    background-color: var(--vermelho);
+    color: var(--bege-claro);
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 1.2rem;
     text-decoration: none;
     padding: 15px 30px;
-    border: 2px solid var(--tinta);
+    border: 2px solid var(--marrom);
     border-radius: 4px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -135,7 +135,7 @@ h1 {
 
 .botao-criar:hover {
     background-color: #6a1a15;
-    color: var(--ouro);
+    color: var(--dourado);
     transform: translateY(-2px);
     box-shadow: 2px 6px 8px rgba(0,0,0,0.5);
 }
@@ -155,10 +155,10 @@ h1 {
 }
 
 #lista-personagens li {
-    background-color: var(--pergaminho);
+    background-color: var(--bege-claro);
     background-image: linear-gradient(120deg, rgba(255,255,255,0.4) 0%, rgba(0,0,0,0.03) 100%);
-    border: 2px solid var(--pergaminho-sombra);
-    border-left: 6px solid var(--sangue-dragao);
+    border: 2px solid var(--bege);
+    border-left: 6px solid var(--vermelho);
     border-radius: 4px;
     margin-bottom: 20px;
     padding: 20px;
@@ -173,7 +173,7 @@ h1 {
 
 #lista-personagens li:hover {
     transform: translateX(5px) scale(1.01);
-    border-color: var(--tinta);
+    border-color: var(--marrom);
     box-shadow: 0 10px 20px rgba(0,0,0,0.8);
 }
 
@@ -199,7 +199,7 @@ h1 {
 
 /* foco do teclado visível no cartão todo */
 #lista-personagens li:has(a:focus-visible) {
-    outline: 3px solid var(--ouro);
+    outline: 3px solid var(--dourado);
     outline-offset: 2px;
 }
 
@@ -211,11 +211,11 @@ h1 {
     position: relative;
     z-index: 1;
     background-color: transparent;
-    color: var(--sangue-dragao);
+    color: var(--vermelho);
     font-family: 'Lora', serif;
     font-weight: 700;
     font-size: 0.95rem;
-    border: 1px solid var(--sangue-dragao);
+    border: 1px solid var(--vermelho);
     border-radius: 4px;
     padding: 8px 14px;
     cursor: pointer;
@@ -223,15 +223,15 @@ h1 {
 }
 
 #lista-personagens button:hover {
-    background-color: var(--sangue-dragao);
-    color: var(--pergaminho);
+    background-color: var(--vermelho);
+    color: var(--bege-claro);
 }
 
 /* Mensagem de lista vazia */
 #mensagem-vazio {
     background-color: rgba(241,229,209,0.05);
-    border: 1px dashed var(--pergaminho-sombra);
-    color: var(--pergaminho-sombra);
+    border: 1px dashed var(--bege);
+    color: var(--bege);
     font-size: 1.2rem;
     font-style: italic;
     padding: 20px 40px;
@@ -263,7 +263,7 @@ html.verificando-login body {
     font-family: 'Lora', serif;
     font-size: 0.85rem;
     /* o fundo aqui é escuro: a tinta marrom ficaria ilegível */
-    color: var(--pergaminho-sombra);
+    color: var(--bege);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -278,17 +278,17 @@ html.verificando-login body {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--ouro);
+    color: var(--dourado);
     background: transparent;
-    border: 1px solid var(--ouro);
+    border: 1px solid var(--dourado);
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .botao-sair:hover {
-    background-color: var(--ouro);
-    color: var(--bg-taverna);
+    background-color: var(--dourado);
+    color: var(--marrom-escuro);
 }
 
 /* ---------- Etapa 3: trazer as fichas do navegador ---------- */
@@ -299,14 +299,14 @@ html.verificando-login body {
     margin-bottom: 25px;
     padding: 16px 18px;
     background-color: rgba(241, 229, 209, 0.12);
-    border: 1px solid var(--ouro);
+    border: 1px solid var(--dourado);
     border-radius: 6px;
 }
 
 #texto-migracao {
     margin: 0 0 12px;
     font-size: 0.9rem;
-    color: var(--pergaminho);
+    color: var(--bege-claro);
 }
 
 #bloco-migracao button {
@@ -322,21 +322,21 @@ html.verificando-login body {
 }
 
 #btn-migrar {
-    color: var(--pergaminho);
-    background-color: var(--sangue-dragao);
-    border: 1px solid var(--tinta);
+    color: var(--bege-claro);
+    background-color: var(--vermelho);
+    border: 1px solid var(--marrom);
 }
 
-#btn-migrar:hover:not(:disabled) { background-color: #6a1a15; color: var(--ouro); }
+#btn-migrar:hover:not(:disabled) { background-color: #6a1a15; color: var(--dourado); }
 #btn-migrar:disabled { opacity: 0.6; cursor: default; }
 
 #btn-dispensar-migracao {
-    color: var(--pergaminho-sombra);
+    color: var(--bege);
     background: transparent;
-    border: 1px solid var(--pergaminho-sombra);
+    border: 1px solid var(--bege);
 }
 
-#btn-dispensar-migracao:hover { color: var(--pergaminho); border-color: var(--pergaminho); }
+#btn-dispensar-migracao:hover { color: var(--bege-claro); border-color: var(--bege-claro); }
 
 /* media query não aceita variável de CSS: aqui o valor vai literal */
 @media (max-width: 600px) {
@@ -381,17 +381,17 @@ a.botao-sair {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--pergaminho-sombra);
+    color: var(--bege);
     background: transparent;
-    border: 1px solid var(--pergaminho-sombra);
+    border: 1px solid var(--bege);
     border-radius: 4px;
     cursor: pointer;
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 #bloco-backup button:hover {
-    color: var(--ouro);
-    border-color: var(--ouro);
+    color: var(--dourado);
+    border-color: var(--dourado);
 }
 
 #status-backup {
@@ -402,7 +402,7 @@ a.botao-sair {
 
 #status-backup:empty { display: none; }
 
-.backup-ok { color: var(--pergaminho-sombra); }
+.backup-ok { color: var(--bege); }
 .backup-erro { color: #e08b84; }
 
 /* o botão de exportar fica discreto ao lado do de excluir */
